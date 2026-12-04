@@ -1,0 +1,124 @@
+/* Mockup brief page (/brief). Builds on styles.css; nothing here affects the home page. */
+
+.brief-wrap { max-width: 760px; }
+
+.brief-hero { padding: clamp(3.5rem, 10vw, 6.5rem) 0 clamp(2rem, 5vw, 3rem); text-align: center; }
+.brief-hero h1 { font-size: clamp(2.25rem, 6.4vw, 4rem); text-wrap: balance; }
+.brief-sub {
+  margin: 1.5rem auto 0; max-width: 34rem;
+  font-size: clamp(1.125rem, 2vw, 1.375rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.45;
+  color: var(--ink-2);
+}
+.brief-small { margin: 1rem auto 0; max-width: 34rem; font-size: .9375rem; color: var(--ink-3); }
+
+.brief-body { padding: 0 0 var(--section-y); }
+
+.brief-form {
+  background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: clamp(1.5rem, 5vw, 3rem);
+  display: grid; gap: clamp(2rem, 5vw, 2.75rem);
+}
+
+.group { border: 0; min-width: 0; display: grid; gap: 1.25rem; }
+.group + .group { padding-top: clamp(2rem, 5vw, 2.75rem); border-top: 1px solid var(--line); }
+.group legend {
+  float: left; width: 100%; padding: 0; margin-bottom: 1.25rem;
+  font-size: clamp(1.375rem, 3vw, 1.625rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.2;
+}
+.group legend + * { clear: both; }
+
+/* styles.css gives every .field input a text-box look; undo it for non-text inputs. */
+.field input[type="checkbox"], .field input[type="radio"], .field input[type="file"] {
+  padding: 0; background: none; border: 0; border-radius: 0;
+}
+
+.field-label { font-size: .9375rem; font-weight: 600; }
+.stack { display: grid; gap: .6rem; }
+
+/* Radio pills */
+.choices { display: flex; flex-wrap: wrap; gap: .6rem; }
+.choice { position: relative; cursor: pointer; }
+.choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.choice span {
+  display: inline-flex; align-items: center; min-height: 48px; padding: .7rem 1.3rem;
+  border-radius: 999px; background: var(--gray); border: 1.5px solid transparent;
+  font-size: 1rem; font-weight: 600; transition: background .15s ease, border-color .15s ease;
+}
+.choice input:checked + span { background: var(--accent); color: var(--on-accent); }
+.choice input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* Checkboxes */
+.check { display: inline-flex; align-items: center; gap: .65rem; font-size: 1rem; cursor: pointer; width: fit-content; }
+.check input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; margin: 0; cursor: pointer; }
+
+/* File pickers */
+.brief-form .field { position: relative; }
+.field input.file-input {
+  position: absolute; left: 0; top: 0; width: 1px; height: 1px; padding: 0; border: 0;
+  opacity: 0; overflow: hidden; clip: rect(0 0 0 0);
+}
+.file-drop {
+  display: flex; align-items: center; gap: .9rem; flex-wrap: wrap;
+  background: var(--gray); border: 1.5px dashed #C7C7CC; border-radius: 14px;
+  padding: .8rem 1rem; cursor: pointer; font-size: 1rem;
+}
+.file-drop:hover { border-color: var(--ink-3); }
+.file-input:focus-visible + .file-drop,
+.file-drop:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.file-btn {
+  display: inline-flex; align-items: center; min-height: 40px; padding: .45rem 1.1rem;
+  border-radius: 999px; background: var(--ink); color: var(--white); font-weight: 600; font-size: .9375rem;
+}
+.file-name { color: var(--ink-3); min-width: 0; overflow-wrap: anywhere; }
+
+/* Color pickers */
+.colors { display: grid; gap: .75rem; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .colors { grid-template-columns: 1fr 1fr; } }
+.color-pick {
+  display: flex; align-items: center; gap: .85rem;
+  background: var(--gray); border-radius: 14px; padding: .7rem 1rem;
+}
+.color-pick input[type="color"] {
+  flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: none; cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+.color-pick input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.color-pick input[type="color"]::-webkit-color-swatch { border: 1px solid rgba(0,0,0,.12); border-radius: 50%; }
+.color-pick input[type="color"]::-moz-color-swatch { border: 1px solid rgba(0,0,0,.12); border-radius: 50%; }
+.color-pick.unset input[type="color"] { background: var(--white); border: 2px dashed #AEAEB2; }
+.color-pick.unset input[type="color"]::-webkit-color-swatch { opacity: 0; }
+.color-pick.unset input[type="color"]::-moz-color-swatch { opacity: 0; }
+.color-pick label { display: grid; line-height: 1.3; cursor: pointer; flex: 1; min-width: 0; }
+.color-title { font-weight: 600; font-size: .9375rem; }
+.color-val { font-size: .875rem; color: var(--ink-3); }
+.color-clear {
+  font: inherit; font-size: .875rem; font-weight: 600; color: var(--ink-2);
+  background: none; border: 0; cursor: pointer; text-decoration: underline; padding: .25rem;
+}
+
+/* Errors */
+.field-error { font-size: .9375rem; font-weight: 600; color: #B3261E; }
+.field [aria-invalid="true"] { border-color: #B3261E !important; }
+.file-error, .send-error {
+  font-size: .9375rem; font-weight: 600; color: #B3261E;
+  background: #FDECEA; border-radius: 14px; padding: .8rem 1rem;
+}
+.send-error { margin-top: 1rem; text-align: center; }
+.send-error a, .form-note a { color: inherit; font-weight: 600; }
+
+.brief-submit .form-note { margin-top: 1rem; }
+
+/* Spam trap */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Success */
+.brief-success {
+  background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: clamp(2.5rem, 7vw, 4rem) clamp(1.5rem, 5vw, 3rem); text-align: center;
+}
+.brief-success:focus { outline: none; }
+.success-dot { display: block; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); margin: 0 auto 1.25rem; }
+.brief-success p { font-size: clamp(1.25rem, 3vw, 1.625rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; }
+
+[hidden] { display: none !important; }
+.nowrap { white-space: nowrap; }

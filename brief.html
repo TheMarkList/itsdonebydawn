@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get a free one-page mockup | Done by Dawn</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" href="/public/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/public/icon-512.png" type="image/png" sizes="512x512" />
+  <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" sizes="180x180" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/brief.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="logo" aria-label="Done by Dawn, home page"><img src="/public/logo.svg" alt="Done by Dawn" width="182" height="28" /></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="brief-hero">
+      <div class="container brief-wrap reveal">
+        <h1>Get a free <span class="nowrap">one-page</span> mockup of your new website.</h1>
+        <p class="brief-sub">Fill out this short brief. Your mockup lands in your inbox within 12 hours.</p>
+        <p class="brief-small">It's a first draft of your home page, on a private link. No payment needed.</p>
+      </div>
+    </section>
+
+    <section class="brief-body">
+      <div class="container brief-wrap">
+        <form class="brief-form reveal" id="briefForm" action="https://formspree.io/f/xrpkzdba" method="POST" enctype="multipart/form-data" novalidate>
+          <!-- Spam trap: people never see or fill this. -->
+          <div class="hp" aria-hidden="true">
+            <label for="hp-gotcha">Leave this empty</label>
+            <input id="hp-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <fieldset class="group">
+            <legend>About your business</legend>
+
+            <div class="field">
+              <label for="f-business">Business name</label>
+              <input id="f-business" name="Business name" type="text" autocomplete="organization" required data-msg="Please enter your business name." />
+            </div>
+
+            <div class="field">
+              <label for="f-what">What you do, in a sentence or two</label>
+              <textarea id="f-what" name="What you do" rows="3" required data-msg="Please tell me what your business does."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="f-city">City and the area you serve</label>
+              <input id="f-city" name="City and area served" type="text" required data-msg="Please enter your city and the area you serve." />
+            </div>
+
+            <div class="field">
+              <span class="field-label" id="services-label">Your top 3 services</span>
+              <div class="stack" role="group" aria-labelledby="services-label">
+                <input id="f-service1" name="Service 1" type="text" aria-label="Service 1" placeholder="Service 1" required data-msg="Please enter your top 3 services." />
+                <input id="f-service2" name="Service 2" type="text" aria-label="Service 2" placeholder="Service 2" required data-msg="Please enter your top 3 services." />
+                <input id="f-service3" name="Service 3" type="text" aria-label="Service 3" placeholder="Service 3" required data-msg="Please enter your top 3 services." />
+              </div>
+            </div>
+
+            <div class="field" data-radio-field>
+              <span class="field-label" id="action-label">The one thing a visitor should do</span>
+              <div class="choices" role="radiogroup" aria-labelledby="action-label">
+                <label class="choice"><input type="radio" name="Main visitor action" value="Call" required data-msg="Please pick what a visitor should do." /><span>Call</span></label>
+                <label class="choice"><input type="radio" name="Main visitor action" value="Book" /><span>Book</span></label>
+                <label class="choice"><input type="radio" name="Main visitor action" value="Get a quote" /><span>Get a quote</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Your look</legend>
+
+            <div class="field">
+              <span class="field-label">Logo <span class="optional">(optional)</span></span>
+              <div id="logo-wrap" class="stack">
+                <input id="f-logo" class="file-input" name="Logo" type="file" accept="image/*,.svg,image/svg+xml,.pdf,application/pdf" />
+                <label class="file-drop" for="f-logo">
+                  <span class="file-btn">Choose a file</span>
+                  <span class="file-name" id="logo-name">Images, SVG or PDF</span>
+                </label>
+              </div>
+              <label class="check"><input id="f-nologo" type="checkbox" name="No logo yet" value="Yes" /><span>I don't have a logo yet</span></label>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Brand colors <span class="optional">(optional)</span></span>
+              <div id="colors-wrap" class="colors">
+                <div class="color-pick">
+                  <input id="f-color1" type="color" value="#FF6A00" data-name="Main color" />
+                  <label for="f-color1"><span class="color-title">Main color</span><span class="color-val" id="f-color1-val">Not chosen</span></label>
+                  <button type="button" class="color-clear" data-clear="f-color1" hidden>Clear</button>
+                </div>
+                <div class="color-pick">
+                  <input id="f-color2" type="color" value="#0A0A0A" data-name="Second color" />
+                  <label for="f-color2"><span class="color-title">Second color</span><span class="color-val" id="f-color2-val">Not chosen</span></label>
+                  <button type="button" class="color-clear" data-clear="f-color2" hidden>Clear</button>
+                </div>
+              </div>
+              <label class="check"><input id="f-pickcolors" type="checkbox" name="Pick colors for me" value="Yes" /><span>I don't know, pick for me</span></label>
+            </div>
+
+            <div class="field">
+              <span class="field-label" id="likes-label">Two or three websites you like <span class="optional">(optional)</span></span>
+              <div class="stack" role="group" aria-labelledby="likes-label">
+                <input name="Website I like 1" type="text" inputmode="url" autocapitalize="off" spellcheck="false" aria-label="Website you like 1" placeholder="example.com" data-url />
+                <input name="Website I like 2" type="text" inputmode="url" autocapitalize="off" spellcheck="false" aria-label="Website you like 2" placeholder="example.com" data-url />
+                <input name="Website I like 3" type="text" inputmode="url" autocapitalize="off" spellcheck="false" aria-label="Website you like 3" placeholder="example.com" data-url />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-dislike">One website you don't like <span class="optional">(optional)</span></label>
+              <input id="f-dislike" name="Website I don't like" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="example.com" data-url />
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Photos and links</legend>
+
+            <div class="field">
+              <span class="field-label">Photos of your work, team or place <span class="optional">(optional)</span></span>
+              <input id="f-photos" class="file-input" name="Photos" type="file" accept="image/*" multiple />
+              <label class="file-drop" for="f-photos">
+                <span class="file-btn">Choose photos</span>
+                <span class="file-name" id="photos-name">You can pick several</span>
+              </label>
+              <p class="file-error" id="files-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-listing">Link to your Facebook page or Google listing <span class="optional">(optional)</span></label>
+              <input id="f-listing" name="Facebook or Google listing" type="text" inputmode="url" autocapitalize="off" spellcheck="false" data-url />
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>How to reach you</legend>
+
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="Your name" type="text" autocomplete="name" required data-msg="Please enter your name." />
+            </div>
+
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required data-msg="Please enter your email address." />
+            </div>
+
+            <div class="field">
+              <label for="f-phone">Phone <span class="optional">(optional)</span></label>
+              <input id="f-phone" name="Phone" type="tel" autocomplete="tel" />
+            </div>
+          </fieldset>
+
+          <div class="brief-submit">
+            <button type="submit" class="btn btn-accent btn-lg btn-block">
+              <span class="btn-text">Send my brief</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+            <p class="send-error" id="send-error" role="alert" hidden>That didn't send. Please try again, or email <a href="mailto:hello@itsdonebydawn.com">hello@itsdonebydawn.com</a></p>
+            <p class="form-note">Questions? Email <a href="mailto:hello@itsdonebydawn.com">hello@itsdonebydawn.com</a></p>
+          </div>
+        </form>
+
+        <div class="brief-success" id="briefSuccess" tabindex="-1" hidden>
+          <span class="success-dot" aria-hidden="true"></span>
+          <p>Got it. Your mockup lands in your inbox within 12 hours.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Done by Dawn</p>
+      <p><a href="mailto:hello@itsdonebydawn.com">hello@itsdonebydawn.com</a></p>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script src="/brief.js"></script>
+</body>
+</html>
