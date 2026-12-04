@@ -87,6 +87,8 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); letter-spacing: -0.025em; line-h
 }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .logo { font-weight: 800; font-size: 1.125rem; letter-spacing: -0.03em; text-decoration: none; }
+.logo { display: flex; align-items: center; }
+.logo img { display: block; height: 28px; width: auto; }
 .nav nav { display: flex; align-items: center; gap: 1.75rem; }
 .nav-link { font-size: .9375rem; color: var(--ink-2); text-decoration: none; font-weight: 500; }
 .nav-link:hover { color: var(--ink); }
