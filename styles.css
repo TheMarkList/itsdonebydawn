@@ -274,6 +274,7 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); letter-spacing: -0.025em; line-h
 }
 @media (min-width: 860px) { .avatar img { width: 260px; height: 260px; } }
 .about-copy h2 { margin-bottom: 1.5rem; }
+.about-copy p + p { margin-top: 1.1em; }
 .about-copy .section-cta { margin-top: 2.25rem; }
 
 /* ---------- FAQ ---------- */
