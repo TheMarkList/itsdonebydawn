@@ -60,7 +60,7 @@ if (form) {
         headers: { Accept: 'application/json' },
       });
       if (res.ok) {
-        text.textContent = 'Sent. I\u2019ll be in touch.';
+        text.textContent = 'Sent. Check your email for what happens next.';
         arrow.textContent = '✓';
         setTimeout(() => {
           btn.disabled = false;
