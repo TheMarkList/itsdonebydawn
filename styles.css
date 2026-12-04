@@ -251,7 +251,7 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); letter-spacing: -0.025em; line-h
 .avatar img {
   display: block; width: 160px; height: 160px; border-radius: 50%; object-fit: cover;
 }
-@media (min-width: 860px) { .avatar img { width: 220px; height: 220px; } }
+@media (min-width: 860px) { .avatar img { width: 260px; height: 260px; } }
 .about-copy h2 { margin-bottom: 1.5rem; }
 .about-copy .section-cta { margin-top: 2.25rem; }
 
