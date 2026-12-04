@@ -242,9 +242,10 @@
     <section class="section section-gray" id="about" aria-labelledby="about-heading">
       <div class="container about">
         <div class="about-photo reveal">
-          <div class="photo-placeholder" role="img" aria-label="Placeholder for a headshot of Mark Sicola">
-            <span>Headshot</span>
-          </div>
+          <picture class="avatar">
+            <source srcset="/public/images/mark.webp" type="image/webp" />
+            <img src="/public/images/mark.jpg" alt="Mark Sicola, founder of Done By Dawn" width="440" height="440" loading="lazy" decoding="async" />
+          </picture>
         </div>
         <div class="about-copy reveal">
           <h2 id="about-heading">Hi, I'm Mark.</h2>
@@ -378,7 +379,7 @@
           <h2 id="start-heading">Start your site.</h2>
           <p class="body-lg">Tell me about your business and what you need. I'll reply by email at <a href="mailto:hello@itsdonebydawn.com">hello@itsdonebydawn.com</a>.</p>
         </div>
-        <form class="intake-form reveal" id="intakeForm" action="https://formspree.io/f/xkokdnye" method="POST">
+        <form class="intake-form reveal" id="intakeForm" action="https://formspree.io/f/xyejgpvo" method="POST">
           <div class="field">
             <label for="name">Name</label>
             <input id="name" name="name" type="text" autocomplete="name" required />
