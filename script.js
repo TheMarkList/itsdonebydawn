@@ -31,9 +31,19 @@ const form = document.getElementById('intakeForm');
 if (form) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = form.querySelector('#name').value.trim();
-    const email = form.querySelector('#email').value.trim();
-    if (!name || !email) return;
+    // Required fields: name, business, email. Reject whitespace-only answers
+    // (native "required" lets those through), then let the browser show its message.
+    for (const field of form.querySelectorAll('[required]')) {
+      if (!field.value.trim()) {
+        field.value = '';
+        form.reportValidity();
+        return;
+      }
+    }
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
 
     const btn = form.querySelector('button[type="submit"]');
     const text = btn.querySelector('.btn-text');
@@ -50,7 +60,7 @@ if (form) {
         headers: { Accept: 'application/json' },
       });
       if (res.ok) {
-        text.textContent = 'Brief received';
+        text.textContent = 'Sent. I\u2019ll be in touch.';
         arrow.textContent = '✓';
         setTimeout(() => {
           btn.disabled = false;
