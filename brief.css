@@ -72,7 +72,16 @@
 .file-name { color: var(--ink-3); min-width: 0; overflow-wrap: anywhere; }
 
 /* Color pickers */
-.colors { display: grid; gap: .75rem; grid-template-columns: 1fr; }
+/* Brand colors: three longer choices stack as full-width pills on phones */
+.choices-stack { flex-direction: column; align-items: stretch; }
+.choices-stack .choice span { width: 100%; }
+@media (min-width: 720px) { .choices-stack { flex-direction: row; flex-wrap: wrap; align-items: center; } .choices-stack .choice span { width: auto; } }
+
+.colors { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: .35rem; }
+.color-item { display: grid; gap: .6rem; align-content: start; min-width: 0; }
+.hex-field { gap: .35rem; }
+.hex-field label { font-size: .875rem; font-weight: 500; color: var(--ink-3); }
+.hex-field input { font-variant-numeric: tabular-nums; text-transform: none; }
 @media (min-width: 560px) { .colors { grid-template-columns: 1fr 1fr; } }
 .color-pick {
   display: flex; align-items: center; gap: .85rem;

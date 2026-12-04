@@ -94,21 +94,37 @@
               <label class="check"><input id="f-nologo" type="checkbox" name="No logo yet" value="Yes" /><span>I don't have a logo yet</span></label>
             </div>
 
-            <div class="field">
-              <span class="field-label">Brand colors <span class="optional">(optional)</span></span>
-              <div id="colors-wrap" class="colors">
-                <div class="color-pick">
-                  <input id="f-color1" type="color" value="#FF6A00" data-name="Main color" />
-                  <label for="f-color1"><span class="color-title">Main color</span><span class="color-val" id="f-color1-val">Not chosen</span></label>
-                  <button type="button" class="color-clear" data-clear="f-color1" hidden>Clear</button>
+            <div class="field" id="colors-field">
+              <span class="field-label" id="colors-label">Brand colors <span class="optional">(optional)</span></span>
+              <div class="choices choices-stack" role="radiogroup" aria-labelledby="colors-label">
+                <label class="choice"><input type="radio" name="Brand colors" value="Use the colors in my logo" /><span>Use the colors in my logo</span></label>
+                <label class="choice"><input type="radio" name="Brand colors" value="I'll choose my colors" /><span>I'll choose my colors</span></label>
+                <label class="choice"><input type="radio" name="Brand colors" value="I don't know, pick for me" /><span>I don't know, pick for me</span></label>
+              </div>
+              <div id="colors-wrap" class="colors" hidden>
+                <div class="color-item">
+                  <div class="color-pick">
+                    <input id="f-color1" type="color" value="#FF6A00" data-name="Main color" />
+                    <label for="f-color1"><span class="color-title">Main color</span><span class="color-val" id="f-color1-val">Not chosen</span></label>
+                    <button type="button" class="color-clear" data-clear="f-color1" hidden>Clear</button>
+                  </div>
+                  <div class="field hex-field">
+                    <label for="f-hex1">or type a hex code</label>
+                    <input id="f-hex1" type="text" placeholder="#FF6A00" maxlength="7" autocomplete="off" autocapitalize="off" spellcheck="false" data-hex-for="f-color1" />
+                  </div>
                 </div>
-                <div class="color-pick">
-                  <input id="f-color2" type="color" value="#0A0A0A" data-name="Second color" />
-                  <label for="f-color2"><span class="color-title">Second color</span><span class="color-val" id="f-color2-val">Not chosen</span></label>
-                  <button type="button" class="color-clear" data-clear="f-color2" hidden>Clear</button>
+                <div class="color-item">
+                  <div class="color-pick">
+                    <input id="f-color2" type="color" value="#0A0A0A" data-name="Second color" />
+                    <label for="f-color2"><span class="color-title">Second color</span><span class="color-val" id="f-color2-val">Not chosen</span></label>
+                    <button type="button" class="color-clear" data-clear="f-color2" hidden>Clear</button>
+                  </div>
+                  <div class="field hex-field">
+                    <label for="f-hex2">or type a hex code</label>
+                    <input id="f-hex2" type="text" placeholder="#FF6A00" maxlength="7" autocomplete="off" autocapitalize="off" spellcheck="false" data-hex-for="f-color2" />
+                  </div>
                 </div>
               </div>
-              <label class="check"><input id="f-pickcolors" type="checkbox" name="Pick colors for me" value="Yes" /><span>I don't know, pick for me</span></label>
             </div>
 
             <div class="field">

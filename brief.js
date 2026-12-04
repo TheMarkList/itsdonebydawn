@@ -13,9 +13,14 @@
   const noLogo = document.getElementById('f-nologo');
   const logoWrap = document.getElementById('logo-wrap');
   const photos = document.getElementById('f-photos');
-  const pickColors = document.getElementById('f-pickcolors');
   const colorsWrap = document.getElementById('colors-wrap');
   const colorInputs = [document.getElementById('f-color1'), document.getElementById('f-color2')];
+  const hexInputs = [document.getElementById('f-hex1'), document.getElementById('f-hex2')];
+  const COLOR_CHOICE = {
+    logo: 'Use the colors in my logo',
+    mine: "I'll choose my colors",
+    pick: "I don't know, pick for me",
+  };
 
   // ---------- Inline error messages ----------
   function fieldOf(el) { return el.closest('.field'); }
@@ -27,7 +32,7 @@
     el.removeAttribute('aria-describedby');
     if (el.type === 'radio') field.querySelectorAll('input').forEach((i) => i.removeAttribute('aria-describedby'));
     if (!field.querySelector('[aria-invalid="true"]')) {
-      const msg = field.querySelector('.field-error');
+      const msg = field.querySelector(':scope > .field-error');
       if (msg) msg.remove();
     }
   }
@@ -40,7 +45,7 @@
   }
   function showError(el, text) {
     const field = fieldOf(el);
-    let msg = field.querySelector('.field-error');
+    let msg = field.querySelector(':scope > .field-error');
     if (!msg) {
       msg = document.createElement('p');
       msg.className = 'field-error';
@@ -77,8 +82,22 @@
   }
   noLogo.addEventListener('change', syncLogo);
 
-  // ---------- Colors: only send a color the visitor actually chose ----------
+  // ---------- Brand colors: one of three choices; pickers only for "I'll choose my colors" ----------
   const chosen = new Set();
+  const colorChoice = () => (form.querySelector('input[name="Brand colors"]:checked') || {}).value || '';
+  const choiceRadio = (value) => form.querySelector(`input[name="Brand colors"][value="${value}"]`);
+  const hasLogo = () => !noLogo.checked && logo.files.length > 0;
+
+  // Accepts F60, #f60, ff6a00, #FF6A00. Returns #RRGGBB, or '' if not a valid code.
+  function parseHex(v) {
+    const m = v.trim().match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    if (!m) return '';
+    let h = m[1];
+    if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+    return '#' + h.toUpperCase();
+  }
+  const HEX_MSG = 'Please enter a hex code like #FF6A00 or #F60, or leave it blank.';
+
   function syncColor(input) {
     const pick = input.closest('.color-pick');
     const isChosen = chosen.has(input.id);
@@ -86,20 +105,52 @@
     document.getElementById(input.id + '-val').textContent = isChosen ? input.value.toUpperCase() : 'Not chosen';
     pick.querySelector('.color-clear').hidden = !isChosen;
   }
-  colorInputs.forEach((input) => {
-    const mark = () => { chosen.add(input.id); syncColor(input); };
+  colorInputs.forEach((input, i) => {
+    const hex = hexInputs[i];
+    // Picking a color fills the hex box.
+    const mark = () => {
+      chosen.add(input.id);
+      hex.value = input.value.toUpperCase();
+      clearError(hex);
+      syncColor(input);
+    };
     input.addEventListener('input', mark);
     input.addEventListener('change', mark);
+    // Typing a valid code fills the picker's circle.
+    hex.addEventListener('input', () => {
+      const code = parseHex(hex.value);
+      if (code) { input.value = code.toLowerCase(); chosen.add(input.id); }
+      else chosen.delete(input.id);
+      syncColor(input);
+    });
+    hex.addEventListener('blur', () => {
+      const code = parseHex(hex.value);
+      if (hex.value.trim() && !code) showError(hex, HEX_MSG);
+      else if (code) hex.value = code;
+    });
     syncColor(input);
   });
   form.querySelectorAll('.color-clear').forEach((btn) => {
     btn.addEventListener('click', () => {
       const input = document.getElementById(btn.dataset.clear);
+      const hex = hexInputs[colorInputs.indexOf(input)];
       chosen.delete(input.id);
+      hex.value = '';
+      clearError(hex);
       syncColor(input);
     });
   });
-  pickColors.addEventListener('change', () => { colorsWrap.hidden = pickColors.checked; });
+  function syncColorChoice() {
+    colorsWrap.hidden = colorChoice() !== COLOR_CHOICE.mine;
+    // Switching choices clears any message about the old one.
+    clearError(choiceRadio(COLOR_CHOICE.logo));
+    hexInputs.forEach(clearError);
+  }
+  form.querySelectorAll('input[name="Brand colors"]').forEach((r) => r.addEventListener('change', syncColorChoice));
+  // Adding a logo (or un-ticking "no logo") answers the "use my logo colors" message.
+  [logo, noLogo].forEach((el) => el.addEventListener('change', () => {
+    if (colorChoice() === COLOR_CHOICE.logo && hasLogo()) clearError(choiceRadio(COLOR_CHOICE.logo));
+  }));
 
   // ---------- Files: names + limits ----------
   function updateFileName(input, id, empty) {
@@ -163,6 +214,13 @@
       if (el.value.trim() && !looksLikeUrl(el.value)) flag(el, 'Please enter a web address, like example.com.');
     });
 
+    if (colorChoice() === COLOR_CHOICE.logo && !hasLogo()) {
+      flag(choiceRadio(COLOR_CHOICE.logo), 'Add your logo above, or pick another option.');
+    }
+    if (colorChoice() === COLOR_CHOICE.mine) {
+      hexInputs.forEach((hex) => { if (hex.value.trim() && !parseHex(hex.value)) flag(hex, HEX_MSG); });
+    }
+
     if (!checkFiles() && !first) first = FILES_ERROR;
 
     if (first) {
@@ -185,8 +243,9 @@
       keep.forEach((f) => data.append(name, f, f.name));
     });
 
-    // Colors have no name attribute, so they are only added here when chosen.
-    if (!pickColors.checked) {
+    // Pickers and hex boxes have no name attribute; a color is added only for
+    // "I'll choose my colors", and only if one was actually picked or typed.
+    if (colorChoice() === COLOR_CHOICE.mine) {
       colorInputs.forEach((input) => {
         if (chosen.has(input.id)) data.append(input.dataset.name, input.value.toUpperCase());
       });
