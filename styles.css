@@ -108,10 +108,15 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); letter-spacing: -0.025em; line-h
 .h1-line { display: block; }
 .hero .narrow { max-width: 1080px; }
 .hero-sub {
-  margin: 1.75rem auto 2.75rem;
+  margin: 1.75rem auto 1rem;
   font-size: clamp(1.25rem, 2.4vw, 1.625rem); font-weight: 600; letter-spacing: -0.02em;
   color: var(--ink-3);
   max-width: 34rem;
+}
+.hero-offer {
+  margin: 0 auto 2.75rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.625rem); font-weight: 700;
+  color: var(--ink); text-align: center;
 }
 
 /* ---------- Testimonial ---------- */
@@ -252,6 +257,7 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); letter-spacing: -0.025em; line-h
 .guarantee p { color: #F5F5F7; }
 
 /* ---------- Edits ---------- */
+#edits { padding-top: calc(var(--section-y) * .7); padding-bottom: calc(var(--section-y) * .7); }
 #edits h2 { margin-bottom: 1.75rem; }
 .key-num { color: var(--ink); font-weight: 800; box-shadow: inset 0 -0.35em 0 color-mix(in srgb, var(--accent) 35%, transparent); }
 
@@ -278,6 +284,7 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); letter-spacing: -0.025em; line-h
 .about-copy .section-cta { margin-top: 2.25rem; }
 
 /* ---------- FAQ ---------- */
+#faq { padding-bottom: calc(var(--section-y) * .7); }
 .faq { border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary {
@@ -296,7 +303,10 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); letter-spacing: -0.025em; line-h
 
 /* ---------- Intake ---------- */
 .intake { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); align-items: start; }
-@media (min-width: 900px) { .intake { grid-template-columns: 1fr 1.1fr; } }
+@media (min-width: 900px) {
+  .intake { grid-template-columns: 1fr 1.1fr; }
+  .intake-copy { position: sticky; top: calc(64px + 2.5rem); align-self: start; }
+}
 .intake-copy h2 { margin-bottom: 1.5rem; }
 .intake-copy a { font-weight: 600; }
 .intake-form {
