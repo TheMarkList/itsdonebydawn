@@ -249,6 +249,7 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); letter-spacing: -0.025em; line-h
 .addon ul { margin-bottom: 0; }
 .addon-label { margin-bottom: .5rem; font-size: .875rem; font-weight: 700; color: var(--accent); }
 .addon-desc { color: #F5F5F7; }
+.addon .btn { font-size: 1.25rem; line-height: 1.4; }
 .addon-note { font-size: .9375rem; color: var(--dark-text-2); }
 @media (min-width: 900px) {
   .addon { grid-template-columns: 1.4fr 1fr; column-gap: 4rem; max-width: none; }
