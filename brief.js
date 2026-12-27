@@ -7,7 +7,6 @@
   const LIMITS = { files: 10, perFile: 25 * MB, total: 60 * MB };
   const SEND_ERROR = document.getElementById('send-error');
   const FILES_ERROR = document.getElementById('files-error');
-  const success = document.getElementById('briefSuccess');
 
   const logo = document.getElementById('f-logo');
   const noLogo = document.getElementById('f-nologo');
@@ -289,10 +288,7 @@
         headers: { Accept: 'application/json' },
       });
       if (!res.ok) return restore();
-      form.hidden = true;
-      success.hidden = false;
-      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      success.focus({ preventScroll: true });
+      window.location.assign('/thank-you?from=brief');
     } catch {
       restore();
     }

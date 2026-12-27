@@ -48,7 +48,6 @@ if (form) {
     const btn = form.querySelector('button[type="submit"]');
     const text = btn.querySelector('.btn-text');
     const arrow = btn.querySelector('.btn-arrow');
-    const label = text.textContent;
     btn.disabled = true;
     text.textContent = 'Sending';
     arrow.textContent = '...';
@@ -60,14 +59,7 @@ if (form) {
         headers: { Accept: 'application/json' },
       });
       if (res.ok) {
-        text.textContent = 'Sent. Check your email for what happens next.';
-        arrow.textContent = '✓';
-        setTimeout(() => {
-          btn.disabled = false;
-          text.textContent = label;
-          arrow.textContent = '→';
-          form.reset();
-        }, 4000);
+        window.location.assign('/thank-you');
       } else {
         text.textContent = 'Try again';
         arrow.textContent = '!';

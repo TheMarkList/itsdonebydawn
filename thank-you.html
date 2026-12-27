@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18660722781"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-18660722781');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank you | Done by Dawn</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" href="/public/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/public/icon-512.png" type="image/png" sizes="512x512" />
+  <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" sizes="180x180" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/brief.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <style>.brief-success h1 { margin-bottom: 1rem; } .brief-success .btn { margin-top: 2rem; }</style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="logo" aria-label="Done by Dawn, home page"><img src="/public/logo.svg" alt="Done by Dawn" width="182" height="28" /></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container brief-wrap">
+        <div class="brief-success">
+          <span class="success-dot" aria-hidden="true"></span>
+          <h1>Got it.</h1>
+          <p id="next-step">Check your email for what happens next.</p>
+          <script>
+            if (new URLSearchParams(location.search).get('from') === 'brief') {
+              document.getElementById('next-step').textContent = 'Your mockup lands in your inbox within 12 hours.';
+            }
+          </script>
+          <a href="/" class="btn btn-accent">Back to home</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Done by Dawn</p>
+      <p><a href="mailto:hello@itsdonebydawn.com">hello@itsdonebydawn.com</a></p>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
