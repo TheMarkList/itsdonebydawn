@@ -244,6 +244,17 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); letter-spacing: -0.025em; line-h
 }
 .tier-scope { font-size: .9375rem; color: var(--dark-text-2); margin-bottom: 1.5rem; }
 .tier .btn { margin-top: auto; }
+/* Add-on: a .tier card spanning the pricing grid's width */
+.addon { display: grid; gap: 1.5rem; max-width: 420px; margin: 1.25rem auto 0; padding-bottom: 2.5rem; }
+.addon ul { margin-bottom: 0; align-content: start; }
+.addon-copy p { margin-top: .75rem; color: #F5F5F7; }
+.addon-copy .addon-sub { font-size: 1.125rem; font-weight: 600; color: var(--white); }
+.addon-price { color: var(--accent); font-weight: 800; }
+.addon-note { font-size: .9375rem; color: var(--dark-text-2); }
+@media (min-width: 900px) {
+  .addon { grid-template-columns: 1.4fr 1fr; column-gap: 4rem; max-width: none; }
+  .addon-note { grid-column: 1 / -1; }
+}
 .tiers-include {
   margin: 2.5rem auto 0; max-width: 46rem; text-align: center;
   color: var(--dark-text-2); font-size: 1rem;
@@ -329,6 +340,7 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); letter-spacing: -0.025em; line-h
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%236E6E73' stroke-width='2' fill='none'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.75rem;
 }
+@media (max-width: 640px) { .field select { white-space: normal; text-overflow: ellipsis; } } /* long tier names wrap */
 .field textarea { resize: vertical; min-height: 140px; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ink); background: var(--white); }
 
