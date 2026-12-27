@@ -246,14 +246,15 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); letter-spacing: -0.025em; line-h
 .tier .btn { margin-top: auto; }
 /* Add-on: a .tier card spanning the pricing grid's width */
 .addon { display: grid; gap: 1.5rem; max-width: 420px; margin: 1.25rem auto 0; padding-bottom: 2.5rem; }
-.addon ul { margin-bottom: 0; align-content: start; }
-.addon-copy p { margin-top: .75rem; color: #F5F5F7; }
-.addon-copy .addon-sub { font-size: 1.125rem; font-weight: 600; color: var(--white); }
-.addon-price { color: var(--accent); font-weight: 800; }
+.addon ul { margin-bottom: 0; }
+.addon-label { margin-bottom: .5rem; font-size: .875rem; font-weight: 700; color: var(--accent); }
+.addon-desc { color: #F5F5F7; }
 .addon-note { font-size: .9375rem; color: var(--dark-text-2); }
 @media (min-width: 900px) {
   .addon { grid-template-columns: 1.4fr 1fr; column-gap: 4rem; max-width: none; }
-  .addon-note { grid-column: 1 / -1; }
+  .addon > * { grid-column: 1; }
+  .addon ul { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+  .addon .btn { justify-self: start; }
 }
 .tiers-include {
   margin: 2.5rem auto 0; max-width: 46rem; text-align: center;
