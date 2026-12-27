@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/brief.css" />
   <script>document.documentElement.classList.add('js');</script>
-  <style>.brief-success h1 { margin-bottom: 1rem; } .brief-success .btn { margin-top: 2rem; }</style>
+  <style>.brief-success h1 { margin-bottom: 1rem; } .brief-success .btn { margin-top: 2rem; } .brief-success .form-note { margin-top: .75rem; font-size: .9375rem; font-weight: 400; letter-spacing: normal; line-height: 1.65; }</style>
 </head>
 <body>
   <header class="nav">
@@ -40,9 +40,11 @@
           <span class="success-dot" aria-hidden="true"></span>
           <h1>Got it.</h1>
           <p id="next-step">Check your email for what happens next.</p>
+          <p class="form-note" id="folder-note">Don't see it? Look in your Promotions or spam folder.</p>
           <script>
             if (new URLSearchParams(location.search).get('from') === 'brief') {
               document.getElementById('next-step').textContent = 'Your mockup lands in your inbox within 12 hours.';
+              document.getElementById('folder-note').hidden = true;
             }
           </script>
           <a href="/" class="btn btn-accent">Back to home</a>
