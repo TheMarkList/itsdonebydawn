@@ -94,6 +94,7 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); letter-spacing: -0.025em; line-h
 .nav-link { font-size: .9375rem; color: var(--ink-2); text-decoration: none; font-weight: 500; }
 .nav-link:hover { color: var(--ink); }
 @media (max-width: 640px) { .nav-link { display: none; } }
+@media (max-width: 389px) { .logo[href="#top"] img { height: 24px; } } /* homepage menu: room for the longer button on small phones */
 
 /* ---------- Sections ---------- */
 .section { padding: var(--section-y) 0; }
@@ -107,6 +108,7 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); letter-spacing: -0.025em; line-h
 .hero { padding: 2.5rem 0; }
 .hero h1 { margin: 0 auto; text-wrap: balance; }
 .h1-line { display: block; }
+@media (max-width: 400px) { .hero h1 { font-size: min(2.75rem, calc(12.5vw - 5px)); } } /* keeps "When customers" on one line */
 .hero .narrow { max-width: 1240px; }
 .hero-sub {
   margin: 1.25rem auto .75rem;
